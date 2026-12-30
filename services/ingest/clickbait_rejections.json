@@ -1,0 +1,86 @@
+[
+  {
+    "id": "rej-101",
+    "headline": "SHOCKING: 7 Secrets About ISRO Gaganyaan Crew You Won't Believe!",
+    "publisher": "ViralFeed Daily",
+    "logged_at": "2026-09-07T07:15:00.000Z",
+    "matched_patterns": [
+      "Curiosity-gap pattern: you won't believe",
+      "Leading numeral listicle: 7 secrets",
+      "Sensational ALL-CAPS: SHOCKING"
+    ],
+    "status": "pending_review",
+    "reviewed_at": null,
+    "reviewer_verdict": null,
+    "reviewer_notes": null
+  },
+  {
+    "id": "rej-102",
+    "headline": "Here's why RBI Repo Rate Cut Will Stun Homeowners Across India!",
+    "publisher": "BuzzFinance",
+    "logged_at": "2026-09-07T07:42:00.000Z",
+    "matched_patterns": [
+      "Teaser opener: here's why",
+      "Curiosity-gap pattern: will stun you"
+    ],
+    "status": "pending_review",
+    "reviewed_at": null,
+    "reviewer_verdict": null,
+    "reviewer_notes": null
+  },
+  {
+    "id": "rej-103",
+    "headline": "This Politician Said Something Unbelievable In Parliament — Wait Until You See Video!!",
+    "publisher": "ClickIndia Network",
+    "logged_at": "2026-09-07T08:05:00.000Z",
+    "matched_patterns": [
+      "Curiosity-gap pattern: unbelievable",
+      "Cliffhanger teaser: wait until you see",
+      "Excessive punctuation: !!"
+    ],
+    "status": "pending_review",
+    "reviewed_at": null,
+    "reviewer_verdict": null,
+    "reviewer_notes": null
+  },
+  {
+    "id": "rej-104",
+    "headline": "5 Reasons Why Indian IT Shares Are In Tears Today After US Fed Speech",
+    "publisher": "MarketHype",
+    "logged_at": "2026-09-07T08:20:00.000Z",
+    "matched_patterns": [
+      "Leading numeral listicle: 5 reasons",
+      "Sensational melodrama: in tears"
+    ],
+    "status": "confirmed_clickbait",
+    "reviewed_at": "2026-09-07T08:45:00.000Z",
+    "reviewer_verdict": "clickbait",
+    "reviewer_notes": "Blatant sensationalism on regular market dip."
+  },
+  {
+    "id": "rej-105",
+    "headline": "IIT Madras Develops Ultra-Fast Battery Material: See What Happened During 10,000 Cycle Test",
+    "publisher": "TechPulse India",
+    "logged_at": "2026-09-07T08:35:00.000Z",
+    "matched_patterns": [
+      "Teaser opener: see what happened"
+    ],
+    "status": "pending_review",
+    "reviewed_at": null,
+    "reviewer_verdict": null,
+    "reviewer_notes": null
+  },
+  {
+    "id": "rej-106",
+    "headline": "WHO Issues Urgent Monsoon Health Advisory: What Happened Next Across Coastal States",
+    "publisher": "HealthWire",
+    "logged_at": "2026-09-07T08:50:00.000Z",
+    "matched_patterns": [
+      "Cliffhanger teaser: what happened next"
+    ],
+    "status": "pending_review",
+    "reviewed_at": null,
+    "reviewer_verdict": null,
+    "reviewer_notes": null
+  }
+]

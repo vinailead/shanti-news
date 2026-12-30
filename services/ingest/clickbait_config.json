@@ -1,0 +1,63 @@
+{
+  "version": "1.2.0",
+  "last_tuned": "2026-09-07T09:48:00.000Z",
+  "parameters": {
+    "max_headline_length": 90,
+    "shouting_word_min_length": 3,
+    "strict_punctuation": true,
+    "allow_caps_acronyms": [
+      "ISRO", "RBI", "GDP", "UPI", "SC", "PTI", "ICMR", "AI", "IIT", "PM", 
+      "GST", "GIDC", "GW", "FIR", "WHO", "NASA", "DRDO", "BCCI", "UPSC", "SEBI"
+    ]
+  },
+  "patterns": [
+    {
+      "id": "pat-1",
+      "name": "Curiosity Gap Phrases",
+      "regex": "\\b(you won'?t believe|shocking|unbelievable|jaw-dropping|blown away|will stun you)\\b",
+      "flags": "i",
+      "description": "Sensational hype phrases withholding context to induce clicks",
+      "enabled": true
+    },
+    {
+      "id": "pat-2",
+      "name": "Teaser Openers",
+      "regex": "\\b(here'?s why|this is why|this is how|the reason why|see what happened)\\b",
+      "flags": "i",
+      "description": "Formulas that hide the conclusion behind an explanatory clause",
+      "enabled": true
+    },
+    {
+      "id": "pat-3",
+      "name": "Cliffhanger Teasers",
+      "regex": "\\b(secret(s)? revealed|what happened next|wait until you see|goes viral)\\b",
+      "flags": "i",
+      "description": "Cliffhangers withholding immediate factual reporting",
+      "enabled": true
+    },
+    {
+      "id": "pat-4",
+      "name": "Sensational Melodrama",
+      "regex": "\\b(exposed|must-see|breaks internet|in tears|meltdown|explodes)\\b",
+      "flags": "i",
+      "description": "Hyperbolic emotional triggers",
+      "enabled": true
+    },
+    {
+      "id": "pat-5",
+      "name": "Leading Numeral Listicles",
+      "regex": "^\\d+\\s+(reasons|ways|things|secrets|tricks|hacks|lessons)\\b",
+      "flags": "i",
+      "description": "Numbered listicle bait headlines",
+      "enabled": true
+    },
+    {
+      "id": "pat-6",
+      "name": "Clickable Interrogatives Without Context",
+      "regex": "^(did you know|can you believe|guess what|is this the end of)\\b",
+      "flags": "i",
+      "description": "Rhetorical question baits",
+      "enabled": true
+    }
+  ]
+}

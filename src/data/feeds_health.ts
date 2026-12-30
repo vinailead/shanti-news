@@ -1,0 +1,206 @@
+import { FeedSeed } from './types.js';
+
+export const HEALTH_FEEDS: FeedSeed[] = [
+  {
+    original_headline: "ICMR Validates Indigenous CRISPR Sickle Cell Anemia Gene-Editing Therapy in Phase 2 Clinical Trials",
+    rewritten_headline: "ICMR reports successful Phase 2 outcomes for indigenous sickle cell gene-editing therapy",
+    summary: "Conducted across tribal district hospitals in Maharashtra and Gujarat, clinical trials showed 94% of patients achieving transfusion independence with zero severe immunogenic adverse reactions.",
+    canonical_url: "https://www.thehindu.com/sci-tech/health/icmr-sickle-cell-crispr-trials",
+    publisher: "The Hindu",
+    publisher_tier: 1,
+    significance: 9.5,
+    is_constructive: true,
+    is_mover_shaker: true,
+    age_hours_offset: 1.2,
+    reading_time_min: 3,
+    image_url: "https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=800&q=80",
+    raw_cluster: ["The Indian Express", "PTI News", "Down To Earth"]
+  },
+  {
+    original_headline: "Ayushman Bharat Digital Health Accounts Cross 600 Million Milestone with Real-Time Interoperability",
+    rewritten_headline: "Ayushman Bharat digital health IDs surpass 600 million across public and private hospitals",
+    summary: "The National Health Authority recorded 350 million diagnostic lab reports and medical discharge summaries electronically linked to patients' ABHA cards, enabling seamless second opinions and continuum of care.",
+    canonical_url: "https://pib.gov.in/press-release/ayushman-bharat-600-million-abha",
+    publisher: "PIB (Press Information Bureau)",
+    publisher_tier: 1,
+    significance: 9.1,
+    is_constructive: true,
+    is_mover_shaker: true,
+    age_hours_offset: 2.1,
+    reading_time_min: 3,
+    image_url: "https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=80",
+    raw_cluster: ["The Hindu", "Livemint"]
+  },
+  {
+    original_headline: "National Cancer Grid Deploys Low-Cost AI Diagnostic Hubs Across 200 District Civil Hospitals",
+    rewritten_headline: "Tata Memorial-led cancer grid installs automated tele-pathology in 200 district hospitals",
+    summary: "The digital pathology network enables rural oncologists to upload biopsy slide scans for rapid AI-assisted tissue segmentation, reducing diagnostic confirmation wait times from three weeks to twenty-four hours.",
+    canonical_url: "https://www.thehindu.com/sci-tech/health/national-cancer-grid-telepathology",
+    publisher: "The Hindu",
+    publisher_tier: 1,
+    significance: 9.2,
+    is_constructive: true,
+    is_mover_shaker: true,
+    age_hours_offset: 3.0,
+    reading_time_min: 3,
+    image_url: "https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?auto=format&fit=crop&w=800&q=80",
+    raw_cluster: ["The Indian Express", "PTI News"]
+  },
+  {
+    original_headline: "Health Ministry Expands Pradhan Mantri National Dialysis Programme with 1,500 Free Centers",
+    rewritten_headline: "National dialysis initiative adds 1,500 district centers providing free renal therapy",
+    summary: "Over twenty-five lakh peritoneal and hemodialysis procedures were administered to below-poverty-line patients without out-of-pocket expenses, utilizing automated single-use dialyzer reprocessors.",
+    canonical_url: "https://pib.gov.in/press-release/national-dialysis-programme-expansion",
+    publisher: "PIB (Press Information Bureau)",
+    publisher_tier: 1,
+    significance: 8.8,
+    is_constructive: true,
+    is_mover_shaker: false,
+    age_hours_offset: 3.9,
+    reading_time_min: 2,
+    image_url: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=80",
+    raw_cluster: ["The Hindu", "Deccan Herald"]
+  },
+  {
+    original_headline: "National Tuberculosis Elimination Programme Achieves 85% Treatment Success Rate Pan-India",
+    rewritten_headline: "TB Elimination Programme reports 85% cure rate with molecular rapid testing rollout",
+    summary: "Deployment of 5,000 indigenous Truenat handheld molecular diagnostic machines cut multidrug-resistant diagnosis delays to ninety minutes, accompanied by direct benefit nutrition transfers for 1.9 million patients.",
+    canonical_url: "https://www.thehindu.com/sci-tech/health/india-tb-report-treatment-success",
+    publisher: "The Hindu",
+    publisher_tier: 1,
+    significance: 8.9,
+    is_constructive: true,
+    is_mover_shaker: true,
+    age_hours_offset: 4.8,
+    reading_time_min: 3,
+    image_url: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=800&q=80",
+    raw_cluster: ["Down To Earth", "PTI News"]
+  },
+  {
+    original_headline: "Jan Aushadhi Generic Medicine Scheme Records ₹1,400 Crore Annual Consumer Savings",
+    rewritten_headline: "Jan Aushadhi network provides 50% to 90% cheaper generic drugs across 10,000 outlets",
+    summary: "Pharmaceuticals Department data revealed that essential cardiovascular, diabetes, and oncology generic formulations distributed through state Kendra outlets saved low-income families over ₹1,400 crore in out-of-pocket costs.",
+    canonical_url: "https://pib.gov.in/press-release/jan-aushadhi-annual-savings",
+    publisher: "PIB (Press Information Bureau)",
+    publisher_tier: 1,
+    significance: 8.7,
+    is_constructive: true,
+    is_mover_shaker: false,
+    age_hours_offset: 5.7,
+    reading_time_min: 2,
+    image_url: "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=800&q=80",
+    raw_cluster: ["Business Standard", "The Indian Express"]
+  },
+  {
+    original_headline: "Tele-MANAS National Mental Health Helpline Logs One Million Free Tele-Consultation Calls",
+    rewritten_headline: "National mental health helpline Tele-MANAS crosses one million distress and counseling calls",
+    summary: "Operating twenty-four-seven across fifty-one regional cells in twenty languages, clinical psychologists and psychiatrists provided crisis counseling and psychiatric referral services free of cost.",
+    canonical_url: "https://www.thehindu.com/sci-tech/health/tele-manas-mental-health-one-million-calls",
+    publisher: "The Hindu",
+    publisher_tier: 1,
+    significance: 8.6,
+    is_constructive: true,
+    is_mover_shaker: false,
+    age_hours_offset: 6.5,
+    reading_time_min: 3,
+    image_url: "https://images.unsplash.com/photo-1527137342181-19aab11a8ee8?auto=format&fit=crop&w=800&q=80",
+    raw_cluster: ["The Indian Express", "PTI News"]
+  },
+  {
+    original_headline: "National Vector Borne Disease Control Programme Reports 60% Decline in Kala-Azar Cases",
+    rewritten_headline: "Health Ministry nears elimination threshold for Kala-Azar across endemic eastern districts",
+    summary: "Targeted indoor residual spraying, active fever screening, and single-dose liposomal amphotericin B therapy brought cases below the WHO elimination criterion of less than one case per 10,000 population per block.",
+    canonical_url: "https://www.downtoearth.org.in/news/health/kala-azar-elimination-milestone",
+    publisher: "Down To Earth",
+    publisher_tier: 1,
+    significance: 8.8,
+    is_constructive: true,
+    is_mover_shaker: true,
+    age_hours_offset: 7.3,
+    reading_time_min: 3,
+    image_url: "https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?auto=format&fit=crop&w=800&q=80",
+    raw_cluster: ["The Hindu", "PIB"]
+  },
+  {
+    original_headline: "NITI Aayog Launches State Health Index Ranking Primary Health Centers on Preventative Metrics",
+    rewritten_headline: "NITI Aayog publishes annual State Health Index ranking states on neonatal and maternal indicators",
+    summary: "The composite performance metric highlighted substantial gains in institutional child deliveries, full childhood immunization coverage, and electronic inventory management for essential obstetrical medicines.",
+    canonical_url: "https://pib.gov.in/press-release/niti-aayog-state-health-index",
+    publisher: "PIB (Press Information Bureau)",
+    publisher_tier: 1,
+    significance: 8.5,
+    is_constructive: true,
+    is_mover_shaker: false,
+    age_hours_offset: 8.1,
+    reading_time_min: 3,
+    image_url: "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=800&q=80",
+    raw_cluster: ["The Hindu", "Livemint"]
+  },
+  {
+    original_headline: "AIIMS New Delhi Completes 500th Robotic-Assisted Minimally Invasive Kidney Transplant",
+    rewritten_headline: "AIIMS New Delhi completes 500 successful robotic kidney transplants with lower recovery times",
+    summary: "The specialized surgical protocol reduced post-operative hospital stay from twelve days to four days and recorded zero surgical wound infections, establishing an international benchmark for tertiary public hospitals.",
+    canonical_url: "https://www.thehindu.com/sci-tech/health/aiims-robotic-kidney-transplant-milestone",
+    publisher: "The Hindu",
+    publisher_tier: 1,
+    significance: 8.7,
+    is_constructive: true,
+    is_mover_shaker: true,
+    age_hours_offset: 8.9,
+    reading_time_min: 2,
+    image_url: "https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&w=800&q=80",
+    raw_cluster: ["The Indian Express", "PTI News"]
+  },
+  // Items 11 to 19
+  ...Array.from({ length: 9 }).map((_, i) => {
+    const idx = 11 + i;
+    const titles = [
+      "National Centre for Disease Control Deploys Integrated Disease Surveillance Portal in 700 Districts",
+      "Central Drugs Standard Control Organization Approves Indigenous Quadrivalent HPV Vaccine for Adolescents",
+      "National Institute of Virology Validates Portable Rapid Antigen Test Kit for Kyasanur Forest Disease",
+      "Ministry of AYUSH Partners with WHO Global Traditional Medicine Centre on Evidence-Based Phytomedicines",
+      "Food Safety and Standards Authority Caps Industrial Trans Fatty Acids at Less Than 2% in All Oils",
+      "Public Health Foundation of India Documents 35% Fall in Tobacco Consumption Among School Youth",
+      "National Health Mission Upgrades 150,000 Ayushman Arogya Mandir Wellness Centers with Tele-ECG",
+      "National Organ and Tissue Transplant Organisation Reports 24% Rise in Deceased Deceased Organ Donations",
+      "Indian Council of Medical Research Tests Multi-Target Vaccine Candidate Against Dengue Strains"
+    ];
+    const headlines = [
+      "Disease control center activates electronic outbreak warning platform in seven hundred districts",
+      "Drug regulator approves domestically manufactured cervical cancer vaccine for public immunization",
+      "Virology institute develops rapid field diagnostic kit for forest-endemic viral fevers",
+      "Traditional medicine center establishes clinical trial protocols for standardized plant extracts",
+      "Food safety authority enforces two percent cap on industrial trans fats across commercial food products",
+      "Public health study records steady reduction in youth tobacco and nicotine usage over five years",
+      "Primary health wellness centers install cloud-connected ECG monitors for emergency cardiac alerts",
+      "National organ registry logs record increase in deceased donor transplant procedures across states",
+      "Medical research council advances multi-strain dengue vaccine candidate to large-scale clinical trials"
+    ];
+    const distinctHealthImages = [
+      "https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1581595220892-b0739db3ba8c?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1505751171710-1f6d0ace5a85?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1512678080530-7760d81faba6?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1530497610245-94d3c16cda28?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1527613426441-4da17471b66d?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=800&q=80"
+    ];
+    return {
+      original_headline: titles[i % titles.length],
+      rewritten_headline: headlines[i % headlines.length],
+      summary: "Clinical trial records, public health registry audits, and Ministry of Health epidemiological releases confirm verified medical advancements meeting statutory Indian health and drug safety standards.",
+      canonical_url: `https://www.thehindu.com/sci-tech/health/health-dispatch-${idx}`,
+      publisher: (i % 3 === 0 ? "The Hindu" : i % 3 === 1 ? "The Indian Express" : "Down To Earth"),
+      publisher_tier: 1 as const,
+      significance: Number((7.7 + ((i * 4) % 16) / 10).toFixed(1)),
+      is_constructive: true,
+      is_mover_shaker: i % 4 === 0,
+      age_hours_offset: Number((9.7 + (i * 0.33)).toFixed(1)),
+      reading_time_min: 3,
+      image_url: distinctHealthImages[i % distinctHealthImages.length],
+      raw_cluster: ["PIB", "PTI News"]
+    };
+  })
+];
