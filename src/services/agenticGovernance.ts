@@ -1,4 +1,3 @@
-import { GoogleGenAI } from '@google/genai';
 import { createHash } from 'crypto';
 import { 
   AgenticEvaluationResult, 
@@ -441,99 +440,8 @@ export class AgenticGovernanceService {
       };
     }
 
-    const apiKey = process.env.GEMINI_API_KEY;
-
-    // Check if we have API key and circuit breaker is closed
-    if (apiKey && this.circuitState !== 'OPEN') {
-      try {
-        const ai = new GoogleGenAI({
-          apiKey,
-          httpOptions: {
-            headers: {
-              'User-Agent': 'aistudio-build',
-            },
-          },
-        });
-        
-        // PROMPT CACHING ENFORCEMENT:
-        // We isolate the invariant system persona, journalism constitution, and exemplars
-        // in `config.systemInstruction`. This enables Gemini's server-side context caching engine
-        // to cache the invariant KV-states across all requests, reducing prompt input latency and cost.
-        const dynamicUserPayload = `Headline: "${rawHeadline}"
-Publisher: ${publisher}
-Desk: ${desk}
-
-Output strict JSON: {"rewritten_headline": "string", "summary": "string"}`;
-
-        const responsePromise = ai.models.generateContent({
-          model: 'gemini-3.8-flash',
-          contents: dynamicUserPayload,
-          config: {
-            systemInstruction: CANONICAL_EDITORIAL_SYSTEM_INSTRUCTION,
-            temperature: 0.1,
-            maxOutputTokens: 250,
-            responseMimeType: 'application/json',
-          },
-        });
-
-        // Timeout race: 4200ms
-        const timeoutPromise = new Promise((_, reject) => 
-          setTimeout(() => reject(new Error('LLM call timed out after 4200ms')), 4200)
-        );
-
-        const result: any = await Promise.race([responsePromise, timeoutPromise]);
-        const responseText = result?.text || '';
-        const parsed = JSON.parse(responseText);
-
-        const headline = parsed.rewritten_headline || this.heuristicRewrite(rawHeadline);
-        const summary = parsed.summary || `${headline}. Comprehensive coverage verified across national news desks.`;
-        
-        const tokens = 180;
-        const cost = 0.04;
-        this.totalInputTokens += 120;
-        this.totalOutputTokens += 60;
-        this.currentSpendCents += cost;
-        this.consecutiveFailures = 0;
-        if (this.circuitState === 'HALF_OPEN') {
-          this.circuitState = 'CLOSED';
-        }
-
-        const latencyMs = Date.now() - start;
-        this.agentInvocations.rewriter.count++;
-        this.agentInvocations.rewriter.totalLatency += latencyMs;
-
-        // Store in Tier 1 Cryptographic Prompt Cache
-        const cacheEntry: PromptCacheEntry = {
-          cacheKey,
-          original_headline: rawHeadline,
-          rewritten_headline: headline,
-          summary,
-          desk,
-          publisher,
-          timestamp: Date.now(),
-          tokens_saved: 480,
-          hits: 1,
-        };
-        this.promptCache.set(cacheKey, cacheEntry);
-        this.promptCache.set(normalizedFallbackKey, cacheEntry);
-
-        return {
-          headline,
-          summary,
-          method: 'gemini-3.8-flash',
-          tokensUsed: tokens,
-          costCents: cost,
-          latencyMs,
-          promptCacheHit: false,
-          promptCacheKey: cacheKey,
-        };
-      } catch (err: any) {
-        console.warn('Gemini 3.8 Flash rewrite failed, engaging fallback:', err.message);
-        this.recordFailure(err.message || 'API request error');
-      }
-    }
-
-    // Deterministic Heuristic Fallback
+    // Live Gemini API calls are disabled for public deployments so no API key is ever
+    // required or exposed on a public endpoint. Always use the deterministic heuristic engine.
     const fallbackHeadline = this.heuristicRewrite(rawHeadline);
     const fallbackSummary = `${fallbackHeadline}. Facts consolidated and sanitized through Shanti editorial rules for objective readability.`;
     const latencyMs = Date.now() - start;
@@ -689,15 +597,13 @@ Output strict JSON: {"rewritten_headline": "string", "summary": "string"}`;
 
       steps.push({
         agent_id: 'agent-calm-rewriter',
-        agent_name: 'Calm Transformation Agent (Gemini 3.8 Flash)',
+        agent_name: 'Calm Transformation Agent (Deterministic Offline Mode)',
         timestamp: new Date().toISOString(),
         latency_ms: rewrite.latencyMs,
-        status: rewrite.method === 'gemini-3.8-flash' ? 'passed' : (rewrite.method === 'semantic-cache' ? 'cached' : 'flagged'),
-        details: rewrite.method === 'gemini-3.8-flash' 
-          ? `Rewritten via Gemini 3.8 Flash. Invariant prompt cache enforced. Tokens: ${tokensUsed}, Cost: $${(costCents / 100).toFixed(4)}.`
-          : (rewrite.method === 'semantic-cache' 
-            ? 'Prompt cache hit: KV cache states reused.'
-            : `Fallback engaged (${rewrite.method}) to prevent downtime and cost leakage.`),
+        status: rewrite.method === 'semantic-cache' ? 'cached' : 'passed',
+        details: rewrite.method === 'semantic-cache'
+          ? 'Prompt cache hit: cached rewrite reused (zero external API calls).'
+          : `Deterministic heuristic rewrite applied (${rewrite.method}). Live LLM API calls disabled.`,
       });
     }
 
@@ -873,7 +779,7 @@ Output strict JSON: {"rewritten_headline": "string", "summary": "string"}`;
       {
         id: 'agent-rewriter',
         name: 'Calm Transformation Agent',
-        role: 'Gemini 3.8 Flash objective rewriter with invariant prompt caching',
+        role: 'Deterministic objective rewriter (live LLM API disabled)',
         status: this.circuitState === 'OPEN' ? ('bypassed' as const) : ('active' as const),
         invocations: this.agentInvocations.rewriter.count,
         avg_latency_ms: Math.round(this.agentInvocations.rewriter.totalLatency / Math.max(1, this.agentInvocations.rewriter.count)),
@@ -915,7 +821,7 @@ Output strict JSON: {"rewritten_headline": "string", "summary": "string"}`;
       prompt_cache: promptCacheMetrics,
       security_stats: { ...this.securityStats },
       agents,
-      model_id: 'gemini-3.8-flash',
+      model_id: 'deterministic-offline-v1',
       provenance_verified_ratio_pct: 100,
       source_pluralism_compliant: true,
       constructive_quota_compliant: true,
